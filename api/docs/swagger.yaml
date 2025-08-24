@@ -1,0 +1,196 @@
+basePath: /
+definitions:
+  domain.Todo:
+    properties:
+      createdAt:
+        type: string
+      description:
+        type: string
+      done:
+        type: boolean
+      id:
+        type: integer
+    type: object
+  dto.CreateTodoRequest:
+    properties:
+      description:
+        type: string
+      done:
+        type: boolean
+    type: object
+  dto.SendResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+    type: object
+host: localhost:8081
+info:
+  contact:
+    email: samsungg1106@gmail.com
+  description: A simple REST API for managing TODO lists.
+  license:
+    name: MIT License
+    url: https://opensource.org/licenses/MIT
+  title: TODO API
+  version: "1.0"
+paths:
+  /todos:
+    get:
+      description: Get list of all todos
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Todos received successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.SendResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/domain.Todo'
+                  type: array
+              type: object
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+      summary: Get todos
+      tags:
+      - todos
+    post:
+      consumes:
+      - application/json
+      description: Creates a new todo item based on the provided data
+      parameters:
+      - description: Todo data
+        in: body
+        name: todo
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateTodoRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Todo created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.SendResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.Todo'
+              type: object
+        "400":
+          description: Bad request, invalid input data
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+      summary: Create a new todo
+      tags:
+      - todos
+  /todos/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deletes a specific todo item by its ID
+      parameters:
+      - description: Todo ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Todo deleted successfully
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+        "400":
+          description: Bad request, invalid ID format
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+      summary: Delete todo by ID
+      tags:
+      - todos
+    get:
+      consumes:
+      - application/json
+      description: Retrieves a specific todo item by its ID
+      parameters:
+      - description: Todo ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Todo received successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.SendResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.Todo'
+              type: object
+        "400":
+          description: Bad request, invalid ID format
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+      summary: Get todo by ID
+      tags:
+      - todos
+    patch:
+      consumes:
+      - application/json
+      description: Updates a specific todo item by its ID with new data
+      parameters:
+      - description: Todo ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated todo data
+        in: body
+        name: todo
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateTodoRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Todo updated successfully
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+        "400":
+          description: Bad request, invalid ID format or data
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.SendResponse'
+      summary: Update todo by ID
+      tags:
+      - todos
+swagger: "2.0"
