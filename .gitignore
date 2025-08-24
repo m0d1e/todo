@@ -1,0 +1,8 @@
+configs/config.yaml
+configs/.env
+configs/config.docker.yaml
+
+.idea/
+.vscode/
+
+bin/

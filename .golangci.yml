@@ -1,0 +1,18 @@
+run:
+  timeout: 3m
+  skip-dirs:
+    - bin
+    - docs
+
+linters:
+  enable:
+    - errcheck
+    - staticcheck
+    - ineffassign
+    - gosimple
+    - govet
+    - revive
+    - unused
+
+issues:
+  exclude-use-default: false
